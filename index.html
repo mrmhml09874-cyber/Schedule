@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Study Master</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+    <div class="ios-header">
+        <h1 id="app-title">الرئيسية</h1>
+        <div id="header-action"></div>
+    </div>
+
+    <div id="home-view" class="view active">
+        
+        <div class="apple-widget" id="grad-card">
+            <div class="widget-header">
+                <span>المدة المنقضية</span>
+                <button onclick="openGradSettings()" class="icon-btn-svg" id="settings-icon-btn"></button>
+            </div>
+            <div class="widget-body">
+                <div class="time-group">
+                    <span id="g-years-num" class="time-num">0</span>
+                    <span id="g-years-text" class="time-text">سنة</span>
+                </div>
+                <div class="divider"></div>
+                <div class="time-group">
+                    <span id="g-months-num" class="time-num">0</span>
+                    <span id="g-months-text" class="time-text">شهر</span>
+                </div>
+                <div class="divider"></div>
+                <div class="time-group">
+                    <span id="g-days-num" class="time-num">0</span>
+                    <span id="g-days-text" class="time-text">يوم</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">الكورسات</div>
+        <div class="grid-container" id="courses-grid"></div>
+        
+        <button onclick="openAddCourse()" class="fab-btn">
+            <svg width="24" height="24" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+    </div>
+
+    <div id="course-view" class="view">
+        <div class="course-countdown-card" id="course-timer-card">
+            <span class="timer-label">متبقي لاختبار الكورس</span>
+            <div class="timer-display">
+                <span id="course-days-left">0</span>
+                <small>يوم</small>
+            </div>
+            <div class="timer-date" id="course-exam-date-display">--/--/----</div>
+        </div>
+
+        <div class="section-title">المواد الدراسية</div>
+        <div id="empty-subjects" class="empty-state hidden">لا توجد مواد</div>
+        <div class="grid-container" id="subjects-grid"></div>
+        
+        <div class="footer-actions-row">
+            <button onclick="openEditCourse()" class="icon-btn-svg text-blue">تعديل الكورس</button>
+            <button onclick="openAddSubject()" class="fab-btn small">
+                <svg width="20" height="20" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="subject-view" class="view">
+        <div class="subject-header-simple">
+            <h2 id="subject-view-title">...</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="subject-progress-fill"></div>
+            </div>
+            <span id="subject-percent">0%</span>
+        </div>
+
+        <div id="extension-area" class="extension-box hidden">
+            <p>انتهت المدة المحددة!</p>
+            <button onclick="showExtensionModal()" class="ios-btn-alert">تمديد (زحف الجدول)</button>
+        </div>
+
+        <div class="section-header">
+            <h3>المواضيع</h3>
+            <button onclick="addNewTopic()" class="icon-btn-svg text-blue">إضافة</button>
+        </div>
+        
+        <div class="topics-list" id="topics-list"></div>
+
+        <div class="footer-actions">
+            <button onclick="openEditSubject()" class="ios-btn-secondary">تعديل المادة</button>
+            <button onclick="deleteSubject()" class="ios-btn-danger">حذف المادة</button>
+        </div>
+    </div>
+
+    <div id="course-editor" class="modal hidden">
+        <div class="modal-content bottom-sheet">
+            <h3>إعدادات الكورس</h3>
+            <label>اسم الكورس</label>
+            <input type="text" id="c-title" placeholder="اسم الكورس">
+            <label>تاريخ بدء الكورس</label>
+            <input type="date" id="c-start">
+            <label>موعد امتحان الكورس (النهاية)</label>
+            <input type="date" id="c-exam">
+            
+            <div class="btn-row">
+                <button onclick="saveCourse()" class="ios-btn-primary">حفظ</button>
+                <button onclick="deleteCourse()" id="btn-del-course" class="ios-btn-danger hidden">حذف</button>
+            </div>
+            <button onclick="closeModal('course-editor')" class="text-btn-red">إلغاء</button>
+        </div>
+    </div>
+
+    <div id="subject-editor" class="view">
+        <div class="ios-card form-card">
+            <h3>تفاصيل المادة</h3>
+            <label>اسم المادة</label>
+            <input type="text" id="sub-title">
+            
+            <label>لون البطاقة</label>
+            <div class="color-picker-row" id="color-options"></div>
+            
+            <div class="date-group">
+                <div>
+                    <label>تاريخ البدء</label>
+                    <input type="date" id="sub-start">
+                </div>
+                <div>
+                    <label>تاريخ الانتهاء</label>
+                    <input type="date" id="sub-end">
+                </div>
+            </div>
+
+            <button onclick="saveSubject()" class="ios-btn-primary">حفظ</button>
+            <button onclick="cancelSubjectEdit()" class="ios-btn-secondary">إلغاء</button>
+        </div>
+    </div>
+
+    <div id="grad-editor" class="modal hidden">
+        <div class="modal-content">
+            <h3>تخصيص العداد</h3>
+            <label>تاريخ البداية</label>
+            <input type="date" id="grad-date-input">
+            <label>لون الأرقام</label>
+            <div class="color-picker-row" id="grad-colors"></div>
+            <button onclick="saveGradSettings()" class="ios-btn-primary">حفظ</button>
+            <button onclick="closeModal('grad-editor')" class="text-btn-red">إلغاء</button>
+        </div>
+    </div>
+
+    <div id="extension-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>تمديد الوقت</h3>
+            <div class="days-grid">
+                <button onclick="confirmExtension(1)">1 يوم</button>
+                <button onclick="confirmExtension(2)">2 يوم</button>
+                <button onclick="confirmExtension(3)">3 أيام</button>
+                <button onclick="confirmExtension(5)">5 أيام</button>
+                <button onclick="confirmExtension(7)">7 أيام</button>
+            </div>
+            <button onclick="closeModal('extension-modal')" class="text-btn-red">إلغاء</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
